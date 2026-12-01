@@ -1,0 +1,22 @@
+// # MERGE INVENTORY ONLY: do not deploy this as a replacement Firestore ruleset.
+// # Deny all client reads/writes for these top-level collections and descendants.
+// # Admin SDK accesses them through the authenticated server APIs and bypasses rules.
+// # IMPORTANT: add !isNewsletterCollection(collection) to EVERY broader wildcard
+// # allow condition as well. A false allow never overrides a different true allow.
+
+function isNewsletterCollection(collection) {
+  return collection in [
+    'newsletterSubscribers',
+    'flawdits_newsletterSubscribers',
+    'simpleade_newsletterSubscribers',
+    'snooptel_newsletterSubscribers',
+    'newsletterPending',
+    'newsletterSuppressions',
+    'newsletterLimits',
+    'newsletterCampaigns'
+  ];
+}
+
+match /{collection}/{document=**} {
+  allow read, write: if isNewsletterCollection(collection) && false;
+}

@@ -4,25 +4,45 @@
       "id": "renoweb",
       "name": "Renoweb Site",
       "description": "Main Renoweb website",
-      "submodules": ["blogs", "case_studies", "research_hub", "authors", "projects", "press"]
+      "submodules": [
+        "blogs",
+        "case_studies",
+        "research_hub",
+        "authors",
+        "projects",
+        "press",
+        "newsletter"
+      ]
     },
     {
       "id": "flawdits",
       "name": "Flawdits",
       "description": "Flawdits module",
-      "submodules": ["blogs", "case_studies"]
+      "submodules": [
+        "blogs",
+        "case_studies",
+        "newsletter"
+      ]
     },
     {
       "id": "simpleade",
       "name": "Simpleade",
       "description": "Simpleade module",
-      "submodules": ["blogs", "case_studies"]
+      "submodules": [
+        "blogs",
+        "case_studies",
+        "newsletter"
+      ]
     },
     {
       "id": "snooptel",
       "name": "Snooptel",
       "description": "Snooptel module",
-      "submodules": ["blogs", "case_studies"]
+      "submodules": [
+        "blogs",
+        "case_studies",
+        "newsletter"
+      ]
     }
   ],
   "submodules": {
@@ -32,8 +52,14 @@
       "tag": "CONTENT",
       "description": "Write and publish in-depth case studies with rich media, author credits, and structured narratives.",
       "stats": [
-        { "label": "Avg. read time", "value": "6 min" },
-        { "label": "Sections", "value": "7" }
+        {
+          "label": "Avg. read time",
+          "value": "6 min"
+        },
+        {
+          "label": "Sections",
+          "value": "7"
+        }
       ],
       "accent": "blue"
     },
@@ -43,8 +69,14 @@
       "tag": "EDITORIAL",
       "description": "Craft thought-leadership articles, industry insights, and educational posts with flexible layouts.",
       "stats": [
-        { "label": "Categories", "value": "8" },
-        { "label": "Authors", "value": "3" }
+        {
+          "label": "Categories",
+          "value": "8"
+        },
+        {
+          "label": "Authors",
+          "value": "3"
+        }
       ],
       "accent": "blue"
     },
@@ -54,8 +86,14 @@
       "tag": "INTELLIGENCE",
       "description": "Publish data-backed research reports, market analyses, and whitepapers.",
       "stats": [
-        { "label": "Report types", "value": "4" },
-        { "label": "Data fields", "value": "12+" }
+        {
+          "label": "Report types",
+          "value": "4"
+        },
+        {
+          "label": "Data fields",
+          "value": "12+"
+        }
       ],
       "accent": "blue"
     },
@@ -65,8 +103,14 @@
       "tag": "PEOPLE",
       "description": "Manage author profiles with bios, designations, and profile photos.",
       "stats": [
-        { "label": "Profile fields", "value": "4" },
-        { "label": "Storage", "value": "Cloudinary + Firebase" }
+        {
+          "label": "Profile fields",
+          "value": "4"
+        },
+        {
+          "label": "Storage",
+          "value": "Cloudinary + Firebase"
+        }
       ],
       "accent": "blue"
     },
@@ -76,8 +120,14 @@
       "tag": "PORTFOLIO",
       "description": "Upload and manage company projects with a gallery and rich text descriptions.",
       "stats": [
-        { "label": "Gallery limits", "value": "2-5 images" },
-        { "label": "Storage", "value": "Cloudinary" }
+        {
+          "label": "Gallery limits",
+          "value": "2-5 images"
+        },
+        {
+          "label": "Storage",
+          "value": "Cloudinary"
+        }
       ],
       "accent": "blue"
     },
@@ -87,8 +137,27 @@
       "tag": "PR & MEDIA",
       "description": "Manage external press features, media links, and news coverage.",
       "stats": [
-        { "label": "Publishers", "value": "Tracked" },
-        { "label": "Storage", "value": "Cloudinary" }
+        {
+          "label": "Publishers",
+          "value": "Tracked"
+        },
+        {
+          "label": "Storage",
+          "value": "Cloudinary"
+        }
+      ],
+      "accent": "blue"
+    },
+    "newsletter": {
+      "id": "newsletter",
+      "label": "Newsletter",
+      "tag": "AUDIENCE",
+      "description": "Manage and view newsletter subscribers from the website.",
+      "stats": [
+        {
+          "label": "Storage",
+          "value": "Firebase"
+        }
       ],
       "accent": "blue"
     }
