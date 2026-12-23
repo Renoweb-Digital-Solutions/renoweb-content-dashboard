@@ -129,6 +129,14 @@ function EntryCard({ entry, onDelete, onEdit }) {
                             Featured
                         </span>
                     )}
+                    {entry.source?.type === "agent" && (
+                        <span
+                            className="rounded-full border border-violet-500/40 bg-black/60 px-2 py-0.5 text-[10px] font-semibold text-violet-300"
+                            title={`Drafted by ${entry.source.agentName || "an agent"}${entry.source.approvedBy?.email ? `, approved by ${entry.source.approvedBy.email}` : ""}`}
+                        >
+                            ✦ AI-assisted
+                        </span>
+                    )}
                 </div>
 
                 <div className="absolute right-3 top-3 flex gap-1.5 opacity-0 transition group-hover:opacity-100">

@@ -3,19 +3,27 @@
 // Entry point for the Blog CMS tab. Owns all state; every child is prop-driven.
 
 import { useState, use } from "react";
+import { useParams } from "next/navigation";
 
 import BlogForm from "@/components/blogs/Blogform";
 import BlogManage from "@/components/blogs/Blogmanage";
 import BlogSidebarPreview from "@/components/blogs/Blogsidebarpreview";
 import BlogJsonModal from "@/components/blogs/Blogjsonmodal";
+import BlogAgentSubmissions, { Sparkle } from "@/components/blogs/BlogAgentSubmissions";
+import { useAgentSubmissions } from "@/lib/agentSubmissions";
 import { initBlogForm } from "@/components/blogs/Blogconstants";
 
 import { useNetwork } from "@/lib/networkContext";
 import { saveBlog, validateBlogForm } from "@/lib/blogs";
 import { sendNewsletterBroadcast } from "@/lib/newsletterBroadcast";
 
-export function BlogPageContent({ initialTab = "new", moduleId }) {
+export function BlogPageContent({ initialTab = "new", moduleId: moduleProp }) {
+  // # /blogs/manage renders this without a moduleId; read it from the route.
+  const params = useParams();
+  const moduleId = moduleProp || params?.module;
   const [activeTab, setActiveTab] = useState(initialTab);
+  const agentSubmissions = useAgentSubmissions(moduleId);
+  const pendingCount = agentSubmissions.counts?.pending_review || 0;
   const [form, setForm] = useState(initBlogForm());
   const [showJson, setShowJson] = useState(false);
 
@@ -130,6 +138,22 @@ export function BlogPageContent({ initialTab = "new", moduleId }) {
           </svg>
           Manage Blogs
         </button>
+        <button
+          onClick={() => setActiveTab("ai")}
+          className={`flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-all ${
+            activeTab === "ai"
+              ? "bg-violet-600 text-white shadow-lg shadow-violet-600/20"
+              : "text-gray-500 hover:text-gray-300"
+          }`}
+        >
+          <Sparkle className="h-4 w-4" />
+          AI Submissions
+          {pendingCount > 0 && (
+            <span className={`rounded-full px-1.5 text-[10px] font-bold ${activeTab === "ai" ? "bg-white/20 text-white" : "bg-violet-500/20 text-violet-300"}`}>
+              {pendingCount}
+            </span>
+          )}
+        </button>
       </div>
 
       {activeTab === "new" && (
@@ -150,6 +174,10 @@ export function BlogPageContent({ initialTab = "new", moduleId }) {
 
       {activeTab === "manage" && <BlogManage moduleId={moduleId} />}
 
+      {activeTab === "ai" && (
+        <BlogAgentSubmissions moduleId={moduleId} data={agentSubmissions} />
+      )}
+
       {/* JSON modal */}
       {showJson && (
         <BlogJsonModal data={form} onClose={() => setShowJson(false)} />
@@ -158,7 +186,14 @@ export function BlogPageContent({ initialTab = "new", moduleId }) {
   );
 }
 
-export default function BlogPage({ params }) {
+export default function BlogPage({ params, searchParams }) {
   const resolvedParams = use(params);
-  return <BlogPageContent moduleId={resolvedParams.module} />;
+  // # Links from the agent API end in ?tab=ai.
+  const query = use(searchParams);
+  return (
+    <BlogPageContent
+      moduleId={resolvedParams.module}
+      initialTab={query?.tab === "ai" ? "ai" : "new"}
+    />
+  );
 }

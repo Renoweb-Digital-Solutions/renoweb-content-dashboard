@@ -1,0 +1,18 @@
+// # MERGE INVENTORY ONLY: do not deploy this as a replacement Firestore ruleset.
+// # Agent API collections. Only the Admin SDK (server routes) touches them; it
+// # bypasses rules. Deny every client read/write, including signed-in CMS users.
+// # Add !isAgentCollection(collection) to every broader wildcard allow as well.
+
+function isAgentCollection(collection) {
+  return collection in [
+    'agentApiKeys',
+    'agentSubmissions',
+    'agentIdempotency',
+    'agentLimits',
+    'agentAuditLog'
+  ];
+}
+
+match /{collection}/{document=**} {
+  allow read, write: if isAgentCollection(collection) && false;
+}
